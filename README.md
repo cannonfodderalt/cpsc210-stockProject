@@ -1,10 +1,10 @@
-# My Personal Project
+# Stock Simulator
 
-## A subtitle
+For my CPSC 210 Personal Project, I will be creating a makeshift stock market. 
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+The user will begin with some arbitrary amount of money, and be able to do the following:
+- Buy stock options
+- Purchase passive income generators
+- Create new stocks 
 
-An example of text with **bold** and *italic* fonts.  
+These stocks will fluctuate up and down randomly, some more than others, giving the user different choices as they get taxed every day. While this project has no practical use, I wanted to experiment with larger and smaller values of randomness, as well as to include financial aspects to my coding project, which I've recently been quite interested in.  
