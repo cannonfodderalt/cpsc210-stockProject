@@ -12,7 +12,7 @@ public class StockTest {
     @BeforeEach
     public void runBefore() {
         s1 = new Stock("a", 10.0, 100, 0.05);
-        s1 = new Stock("b", 50.0, 150, 0.10);
+        s2 = new Stock("b", 50.0, 150, 0.10);
     }
 
     @Test
