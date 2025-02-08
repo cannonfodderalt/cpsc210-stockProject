@@ -1,6 +1,6 @@
 package ui;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import model.Portfolio;
@@ -8,11 +8,11 @@ import model.Stock;
 
 // Stock application
 public class StockApp {
-    private HashSet<Stock> stockSet; // list of all stocks
+    private ArrayList<Stock> stockSet; // list of all stocks
     private Portfolio portfolio;     // user account
     private Scanner input;           // Used to get input
 
-    // EFFECTS: runs the stock application, initializes hashset
+    // EFFECTS: runs the stock application
     public StockApp() {
         //stub
     }
@@ -24,7 +24,7 @@ public class StockApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: initializes stocks and portfolio
+    // EFFECTS: initializes stocks, stockset, input and portfolio
     private void init() {
         //stub
     }
@@ -42,7 +42,7 @@ public class StockApp {
 
     // EFFECTS: Displays a list of all stocks names, number of shares, and current price
     public void listStock() {
-
+        //stub
     }
 
     // MODIFIES: this
