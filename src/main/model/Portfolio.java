@@ -2,12 +2,10 @@ package model;
 
 import java.util.HashMap;
 
-// Represents a portfolio with a balance ($), stock list (Symbol, Num. Owned),
-// and passive income ($)
+// Represents a portfolio with a balance ($) and stock list (Symbol, Num. Owned)
 public class Portfolio {
     private double balance; // Account balance
     private HashMap<String, Integer> stockList; // Hashmap of stocks owned (Symbol, Num owned)
-    private double passive; // Amount of passive income earned per month
 
     // REQUIRES: balance > 0
     // EFFECTS: sets this.balance to balance
@@ -19,11 +17,6 @@ public class Portfolio {
 
     // always outputs to two decimal places
     public double getBalance() {
-        return 0.00; //stub
-    }
-
-    // always outputs to two decimal places
-    public double getPassive() {
         return 0.00; //stub
     }
 
