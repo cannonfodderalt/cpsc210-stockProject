@@ -7,34 +7,44 @@ public class Stock {
     private int shares; // number of shares
     private double volatility; // volatility level (0.00 to 0.30)
 
+    private double random; // stores random percentage for testing
+
     // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 < volatility < 0.30
     // EFFECTS: creats a stock with name, price, volatility and shares
     public Stock(String name, double price, int shares, double volatility) {
-        //stub
+        this.name = name;
+        this.price = price;
+        this.shares = shares;
+        this.volatility = volatility;
+        this.random = 0;
     }
 
     public String getName() {
-        return ""; //stub
+        return this.name; //stub
     }
 
     // always to 2 decimal places
     public double getPrice() {
-        return 0.0; //stub
+        return this.price; //stub
     }
 
     public int getShares() {
-        return 0;
+        return this.shares;
     }
 
     public double getVolatility() {
-        return 0.0;
+        return this.volatility;
+    }
+
+    public double getRandom() {
+        return this.random;
     }
 
     // REQUIRES: price > 0
     // MODIFIES: this
     // EFFECTS: Sets this.price to price
     public void setPrice(double price) {
-        //stub
+        this.price = price;
     }
 
     // MODIFIES: this
@@ -42,6 +52,9 @@ public class Stock {
     //          Can go up or down randomly within the range, 
     //          where the volatility is its max percentage increase or decrease
     public void randomPrice() {
-        //stub
+        // 2 * volatility to account for positive or negative then subtract to center at zero
+        this.random = (Math.random() * 2 * this.volatility) - this.volatility;
+        // since its a percentage, times by share price
+        this.price += (this.price * this.random);
     }
 }
