@@ -14,8 +14,8 @@ public class PortfolioTest {
     @BeforeEach
     public void runBefore() {
         portfolio = new Portfolio(INITIAL_BALANCE);
-        s1 = new Stock("a", 20, 0);
-        s1 = new Stock("b", 30, 5);
+        s1 = new Stock("a", 20, 100, 0);
+        s1 = new Stock("b", 30, 50, 5);
     }
 
     @Test

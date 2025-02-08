@@ -38,7 +38,7 @@ public class Portfolio {
         return false; //stub
     }
 
-    // REQUIRES amount > 0
+    // REQUIRES amount > 0, s.getShares() > amount + shares owned
     // MODIFIES: this
     // EFFECTS: Add amount to num stocks owned in stockList
     //          If stock not in stockList, add stock with amount shares
