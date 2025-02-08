@@ -12,7 +12,7 @@ public class StockApp {
     private Portfolio portfolio;     // user account
     private Scanner input;           // Used to get input
 
-    // EFFECTS: runs the stock application
+    // EFFECTS: runs the stock application, initializes hashset
     public StockApp() {
         //stub
     }
@@ -24,7 +24,7 @@ public class StockApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: initializes stocks and account
+    // EFFECTS: initializes stocks and portfolio
     private void init() {
         //stub
     }
@@ -38,6 +38,11 @@ public class StockApp {
     // EFFECTS: Displays menu for user after every command
     private void menu() {
         //stub
+    }
+
+    // EFFECTS: Displays a list of all stocks names, number of shares, and current price
+    public void listStock() {
+
     }
 
     // MODIFIES: this
@@ -63,9 +68,15 @@ public class StockApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: Adds a new stock with user input specification
-    //          In input, name.length() > 0, price > 0, shares > 0, 0 < volatility < 0.30
-    public void addStock() {
+    // EFFECTS: Creates a new stock with user input specification
+    public void createStock() {
+        //stub
+    }
+
+    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 < volatility < 0.30, name must be unique
+    // MODIFIES: this
+    // EFFECTS: Adds the new stock to stockSet
+    public void addStock(String name, double price, int shares, double volatility) {
         //stub
     }
 }
