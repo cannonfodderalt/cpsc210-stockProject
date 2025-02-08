@@ -16,7 +16,6 @@ public class Portfolio {
         this.stockList = new HashMap<String, Integer>();
     }
 
-    // always outputs to two decimal places
     public double getBalance() {
         return this.balance;
     }

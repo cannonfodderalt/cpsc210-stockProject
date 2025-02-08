@@ -1,5 +1,6 @@
 package model;
 
+
 // Represents a stock with a name, value, number of shares, volatility level (percentage of total)
 public class Stock {
     private String name; // Full stock name
@@ -20,12 +21,11 @@ public class Stock {
     }
 
     public String getName() {
-        return this.name; //stub
+        return this.name;
     }
 
-    // always to 2 decimal places
     public double getPrice() {
-        return this.price; //stub
+        return this.price;
     }
 
     public int getShares() {
