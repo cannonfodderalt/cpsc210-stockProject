@@ -14,8 +14,8 @@ public class PortfolioTest {
     @BeforeEach
     public void runBefore() {
         portfolio = new Portfolio(INITIAL_BALANCE);
-        s1 = new Stock("a", 20, 100, 0);
-        s1 = new Stock("b", 30, 50, 5);
+        s1 = new Stock("abc", 20, 100, 0);
+        s2 = new Stock("bcd", 30, 50, 5);
     }
 
     @Test
@@ -42,21 +42,26 @@ public class PortfolioTest {
 
     @Test
     public void testBuyStock() {
+        assertFalse(portfolio.getStockList().containsKey("abc"));
         portfolio.buyStock(s1, 5);
-        assertTrue(portfolio.getStockList().containsKey("a") && portfolio.getStockList().get("a") == 5);
+        assertTrue(portfolio.getStockList().containsKey("abc"));
+        assertEquals(portfolio.getStockList().get("abc"), 5);
         portfolio.buyStock(s2, 7);
-        assertTrue(portfolio.getStockList().containsKey("b") && portfolio.getStockList().get("a") == 7);
+        assertTrue(portfolio.getStockList().containsKey("bcd"));
+        assertEquals(portfolio.getStockList().get("bcd"), 7);
         portfolio.buyStock(s1, 8);
-        assertTrue(portfolio.getStockList().containsKey("a") && portfolio.getStockList().get("a") == 13);
+        assertTrue(portfolio.getStockList().containsKey("abc"));
+        assertEquals(portfolio.getStockList().get("abc"), 13);
     }
 
     @Test
     public void testSellStock() {
         portfolio.buyStock(s1, 5);
         portfolio.sellStock(s1, 5);
-        assertFalse(portfolio.getStockList().containsKey("a"));
+        assertFalse(portfolio.getStockList().containsKey("abc"));
         portfolio.buyStock(s2, 7);
         portfolio.sellStock(s2, 1);
-        assertTrue(portfolio.getStockList().containsKey("b") && portfolio.getStockList().get("a") == 6);
+        assertTrue(portfolio.getStockList().containsKey("bcd"));
+        assertEquals(portfolio.getStockList().get("bcd"), 6);
     }
 }
