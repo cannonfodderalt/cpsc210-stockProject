@@ -2,7 +2,8 @@ package model;
 
 import java.util.HashMap;
 
-// Represents a portfolio with a balance ($), stock list (Symbol, Num. Owned), and passive income ($)
+// Represents a portfolio with a balance ($), stock list (Symbol, Num. Owned),
+// and passive income ($)
 public class Portfolio {
     private double balance; // Account balance
     private HashMap<String, Integer> stockList; // Hashmap of stocks owned (Symbol, Num owned)
@@ -16,25 +17,32 @@ public class Portfolio {
         //stub
     }
 
+    // always outputs to two decimal places
     public double getBalance() {
-        return 0.0; //stub
+        return 0.00; //stub
     }
 
+    // always outputs to two decimal places
     public double getPassive() {
-        return 0.0; //stub
+        return 0.00; //stub
     }
 
     public HashMap<String, Integer> getStockList() {
         return null; //stub
     }
 
-    // REQUIRES: this.balance - balance > 0
+    // REQUIRES: balance > 0
     // MODIFIES: this
-    // EFFECTS: Changes this.balance by balance
-    //          Increase if sign is true
-    //          Decrease if sign is false
-    public void changeBalance(double balance, boolean sign) {
-        //stub
+    // EFFECTS: Increases this.balance by balance
+    public boolean increaseBalance(double balance) {
+        return false; //stub
+    }
+
+    // REQUIRES: this.balance - balance > 0, balance > 0
+    // MODIFIES: this
+    // EFFECTS: Decrases this.balance by balance
+    public boolean decreaseBalance(double balance) {
+        return false; //stub
     }
 
     // REQUIRES amount > 0
@@ -48,13 +56,8 @@ public class Portfolio {
     // REQUIRES amount > 0, num of stock - amount >= 0
     // MODIFIES: this
     // EFFECTS: Subtract amount to num stocks owned in stockList
+    //          If stock has 0 shares, remove from hashmap
     public void sellStock(Stock s, int amount) {
-        //stub
-    }
-
-    // MODIFIES: this
-    // EFFECTS: Adds stock to stockList
-    public void addStock(Stock s) {
         //stub
     }
 }
