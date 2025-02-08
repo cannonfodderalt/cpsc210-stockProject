@@ -8,7 +8,10 @@ public class Portfolio {
     private HashMap<String, Integer> stockList; // Hashmap of stocks owned (Symbol, Num owned)
     private double passive; // Amount of passive income earned per month
 
-
+    // REQUIRES: balance > 0
+    // EFFECTS: sets this.balance to balance
+    //          sets stocklist to empty hash map
+    //          sets balance to 0
     public Portfolio(double balance) {
         //stub
     }
