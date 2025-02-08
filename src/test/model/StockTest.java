@@ -34,9 +34,9 @@ public class StockTest {
     @Test
     public void testRandomPrice() {
         s1.randomPrice();
-        assertTrue(s1.getPrice() >= 9.50 && s1.getPrice() <= 10.50);
+        assertEquals(10 + (10 * s1.getRandom()), s1.getPrice(), 0.01);
         
         s2.randomPrice();
-        assertTrue(s2.getPrice() >= 45.00 && s2.getPrice() <= 55.00);
+        assertEquals(50 + (50 * s2.getRandom()), s2.getPrice(), 0.01);
     }
 }
