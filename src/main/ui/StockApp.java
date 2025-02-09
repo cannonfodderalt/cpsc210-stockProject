@@ -27,14 +27,10 @@ public class StockApp {
     public void runApp() {
         boolean run = true;
         String command = "";
-
         init();
-
         while (run) {
             menu();
-
             command = input.next().toLowerCase();
-
             if (command.equals("q")) {
                 System.out.println("Are you sure? (y or n)");
                 command = input.next().toLowerCase();
@@ -42,22 +38,13 @@ public class StockApp {
                     run = false;
                 } else if (command.equals("n")) {
                     continue;
-                } else {
-                    processCommand(command);
                 }
             } else {
                 processCommand(command);
             }
-
-            for (Stock s : stockList) {
-                s.randomPrice();
-            }
+            changePrice();
         }
-        System.out.println("Thanks for playing!");
-        System.out.println("Your final balance:");
-        balance();
-        System.out.println("Your stock portfolio:");
-        System.exit(0);
+        endApp();
     }
 
     // MODIFIES: this
@@ -207,5 +194,22 @@ public class StockApp {
         }
         stockList.add(new Stock(name, price, shares, volatility));
         return true;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: changes all stocks based on their volatility level
+    public void changePrice() {
+        for (Stock s : stockList) {
+            s.randomPrice();
+        }
+    }
+
+    // EFFECTS: outputs portfolio then exits code
+    public void endApp() {
+        System.out.println("Thanks for playing!");
+        System.out.println("Your final balance:");
+        balance();
+        System.out.println("Your stock portfolio:");
+        System.exit(0);
     }
 }
