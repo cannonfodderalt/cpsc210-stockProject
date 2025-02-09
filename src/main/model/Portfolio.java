@@ -42,19 +42,29 @@ public class Portfolio {
     // MODIFIES: this
     // EFFECTS: Add amount to num stocks owned in stockList
     //          If stock not in stockList, add stock with amount shares
+    //          Change balance to account for bought shares
     public void buyStock(Stock s, int amount) {
         if (!this.stockList.containsKey(s.getName())) {
             if (s.getShares() < amount) {
                 System.out.println("Sorry! There are not enough shares for you to buy!");
                 return;
             }
-            this.stockList.put(s.getName(), amount);
+            if (s.getPrice() * amount > balance) {
+                System.out.println("You don't have enough balance to buy these stocks!");
+            } else {
+                this.stockList.put(s.getName(), amount);
+                decreaseBalance(s.getPrice() * amount);
+            }
         } else {
             if (s.getShares() < this.stockList.get(s.getName()) + amount) {
                 System.out.println("Sorry! There are not enough shares remaining for you to buy!");
                 return;
+            } else if (s.getPrice() * amount > balance) {
+                System.out.println("You don't have enough balance to buy these stocks!");
+            } else {
+                this.stockList.put(s.getName(), this.stockList.get(s.getName()) + amount);
+                decreaseBalance(s.getPrice() * amount);
             }
-            this.stockList.put(s.getName(), this.stockList.get(s.getName()) + amount)   ;
         }
     }
 
@@ -62,15 +72,18 @@ public class Portfolio {
     // MODIFIES: this
     // EFFECTS: Subtract amount to num stocks owned in stockList
     //          If stock has 0 shares, remove from hashmap
+    //          Change balance to account for sold shares
     public void sellStock(Stock s, int amount) {
         if (this.stockList.get(s.getName()) == amount) {
             this.stockList.remove(s.getName());
+            increaseBalance(s.getPrice() * amount);
         } else {
             if (this.stockList.get(s.getName()) < amount) {
                 System.out.println("You don't have that many shares!");
-                return;
+            } else {
+                this.stockList.put(s.getName(), this.stockList.get(s.getName()) - amount);
+                increaseBalance(s.getPrice() * amount);
             }
-            this.stockList.put(s.getName(), this.stockList.get(s.getName()) - amount);
         }
     }
 }
