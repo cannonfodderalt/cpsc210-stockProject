@@ -6,11 +6,11 @@ public class Stock {
     private String name; // Full stock name
     private double price; // price of stock
     private int shares; // number of shares
-    private double volatility; // volatility level (0.00 to 0.30)
+    private double volatility; // volatility level (0.00 to 1.00)
 
     private double random; // stores random percentage for testing
 
-    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 0.30
+    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 1.00
     // EFFECTS: creats a stock with name, price, volatility and shares
     public Stock(String name, double price, int shares, double volatility) {
         this.name = name;

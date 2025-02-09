@@ -187,7 +187,7 @@ public class StockApp {
         System.out.println("Number of Shares (Positive Integer):");
         int shares = input.nextInt();
 
-        System.out.println("Volatility (Between 0 and 0.3):");
+        System.out.println("Volatility (Between 0 and 1.0):");
         double volatility = input.nextDouble();
         if (!addStock(name, price, shares, volatility)) {
             System.out.println("Invalid Stock!");
@@ -198,11 +198,11 @@ public class StockApp {
         }
     }
 
-    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 0.30, name must be unique
+    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 1.00, name must be unique
     // MODIFIES: this
     // EFFECTS: Adds the new stock to stockSet
     public boolean addStock(String name, double price, int shares, double volatility) {
-        if (name.length() == 0 || price <= 0 || shares <= 0 || volatility < 0 || volatility > 0.30) {
+        if (name.length() == 0 || price <= 0 || shares <= 0 || volatility < 0 || volatility > 1.0) {
             return false;
         }
         for (Stock s : stockList) {
