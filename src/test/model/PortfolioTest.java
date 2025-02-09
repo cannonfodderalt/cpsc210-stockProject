@@ -52,6 +52,8 @@ public class PortfolioTest {
         portfolio.buyStock(s1, 8);
         assertTrue(portfolio.getStockList().containsKey("abc"));
         assertEquals(portfolio.getStockList().get("abc"), 13);
+        portfolio.buyStock(s1, 100);
+        assertEquals(portfolio.getStockList().get("abc"), 13);
     }
 
     @Test
@@ -62,6 +64,8 @@ public class PortfolioTest {
         portfolio.buyStock(s2, 7);
         portfolio.sellStock(s2, 1);
         assertTrue(portfolio.getStockList().containsKey("bcd"));
+        assertEquals(portfolio.getStockList().get("bcd"), 6);
+        portfolio.sellStock(s2, 7);
         assertEquals(portfolio.getStockList().get("bcd"), 6);
     }
 }
