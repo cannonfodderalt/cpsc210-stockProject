@@ -10,7 +10,7 @@ public class Stock {
 
     private double random; // stores random percentage for testing
 
-    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 < volatility < 0.30
+    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 0.30
     // EFFECTS: creats a stock with name, price, volatility and shares
     public Stock(String name, double price, int shares, double volatility) {
         this.name = name;
