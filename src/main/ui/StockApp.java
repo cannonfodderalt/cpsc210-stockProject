@@ -80,6 +80,9 @@ public class StockApp {
             case "c":
                 createStock();
                 break;
+            case "p":
+                listPortfolio();
+                break;
             default:
                 System.out.println("Selection not valid");
         }
@@ -91,24 +94,35 @@ public class StockApp {
         System.out.println("b -> View balance");
         System.out.println("s -> Buy or sell stock");
         System.out.println("l -> View stock list");
+        System.out.println("p -> See your portfolio");
         System.out.println("c -> Create stock");
         System.out.println("q -> Quit");
     }
 
     // EFFECTS: Displays a list of all stocks names, number of shares, and current price
     public void listStock() {
+        int count = 0;
         for (Stock s : stockList) {
             System.out.println("Name: " + s.getName());
             System.out.println("Total Shares: " + s.getShares());
             System.out.println("Current Price: " + String.format("%.2f", s.getPrice()) + "\n");
+            count++;
+        }
+        if (count == 0) {
+            System.out.println("No stocks available!");
         }
     }
 
     // EFFECTS: Displays a list of all owned stocks
     public void listPortfolio() {
+        int count = 0;
         for (String s : portfolio.getStockList().keySet()) {
             System.out.println("Name: " + s);
             System.out.println("Total Shares: " + portfolio.getStockList().get(s));
+            count++;
+        }
+        if (count == 0) {
+            System.out.println("You don't have any stocks!");
         }
     }
 
@@ -214,6 +228,7 @@ public class StockApp {
         System.out.println("Your final balance:");
         balance();
         System.out.println("Your stock portfolio:");
+        listPortfolio();
         System.exit(0);
     }
 }
