@@ -105,7 +105,7 @@ public class StockApp {
         for (Stock s : stockList) {
             System.out.println("Name: " + s.getName());
             System.out.println("Total Shares: " + s.getShares());
-            System.out.println("Current Price: " + String.format("%.2f", s.getPrice()) + "\n");
+            System.out.println("Current Price: $" + String.format("%.2f", s.getPrice()) + "\n");
             count++;
         }
         if (count == 0) {
@@ -151,7 +151,7 @@ public class StockApp {
         String command;
         for (Stock s : stockList) {
             if (s.getName().toLowerCase().equals(name.toLowerCase())) {
-                System.out.println("This stock currently costs " + String.format("%.2f", s.getPrice()));
+                System.out.println("This stock currently costs $" + String.format("%.2f", s.getPrice()));
                 System.out.println("Would you like to buy or sell?");
                 command = input.next().toLowerCase();
                 switch (command) {
