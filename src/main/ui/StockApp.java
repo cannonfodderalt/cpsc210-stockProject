@@ -114,16 +114,25 @@ public class StockApp {
     }
 
     // EFFECTS: Displays a list of all owned stocks
-    public void listPortfolio() {
-        int count = 0;
+    public double listPortfolio() {
+        double total = 0;
         for (String s : portfolio.getStockList().keySet()) {
             System.out.println("Name: " + s);
-            System.out.println("Total Shares: " + portfolio.getStockList().get(s));
-            count++;
+            System.out.println("Shares: " + portfolio.getStockList().get(s));
+            for (Stock stock : stockList) {
+                if (stock.getName().equals(s)) {
+                    System.out.println("Price: $" + String.format("%.2f", stock.getPrice()) + "\n");
+                    total += stock.getPrice() * portfolio.getStockList().get(s);
+                    break;
+                }
+            }
         }
-        if (count == 0) {
+        if (total == 0) {
             System.out.println("You don't have any stocks!");
+        } else {
+            System.out.println("Total Stock value: $" + String.format("%.2f", total) + "\n");
         }
+        return total;
     }
 
     // REQUIRES: name is a stock
@@ -172,8 +181,9 @@ public class StockApp {
     }
 
     // EFFECTS: Prints user's current balance
-    public void balance() {
+    public double balance() {
         System.out.println("Balance: " + String.format("%.2f", portfolio.getBalance()));
+        return portfolio.getBalance();
     }
 
     // MODIFIES: this
@@ -225,11 +235,13 @@ public class StockApp {
 
     // EFFECTS: outputs portfolio then exits code
     public void endApp() {
+        double total = 0;
         System.out.println("Thanks for playing!");
-        System.out.println("Your final balance:");
-        balance();
-        System.out.println("Your stock portfolio:");
-        listPortfolio();
+        System.out.println("\nYour final balance:");
+        total += balance();
+        System.out.println("\nYour stock portfolio:");
+        total += listPortfolio();
+        System.out.println("Total net worth: $" + String.format("%.2f", total));
         System.exit(0);
     }
 }
