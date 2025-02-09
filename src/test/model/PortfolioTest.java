@@ -14,8 +14,8 @@ public class PortfolioTest {
     @BeforeEach
     public void runBefore() {
         portfolio = new Portfolio(INITIAL_BALANCE);
-        s1 = new Stock("abc", 20, 100, 0);
-        s2 = new Stock("bcd", 30, 50, 5);
+        s1 = new Stock("abc", 1, 100, 0);
+        s2 = new Stock("bcd", 3, 50, 5);
     }
 
     @Test
@@ -52,7 +52,9 @@ public class PortfolioTest {
         portfolio.buyStock(s1, 8);
         assertTrue(portfolio.getStockList().containsKey("abc"));
         assertEquals(portfolio.getStockList().get("abc"), 13);
-        portfolio.buyStock(s1, 100);
+        portfolio.buyStock(s1, 100); // Not enough stocks left
+        assertEquals(portfolio.getStockList().get("abc"), 13);
+        portfolio.buyStock(s1, 85); // Not enough money
         assertEquals(portfolio.getStockList().get("abc"), 13);
     }
 
