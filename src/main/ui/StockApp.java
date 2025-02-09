@@ -8,75 +8,204 @@ import model.Stock;
 
 // Stock application
 public class StockApp {
-    private ArrayList<Stock> stockSet; // list of all stocks
+    private ArrayList<Stock> stockList; // list of all stocks
     private Portfolio portfolio;     // user account
     private Scanner input;           // Used to get input
 
     // EFFECTS: runs the stock application
     public StockApp() {
-        //stub
+        runApp();
+    }
+
+    // Constructor created for testing purposes
+    public StockApp(boolean a) {
+        init();
     }
 
     // MODIFIES: this
     // EFFECTS: process user input
     public void runApp() {
-        //stub
+        boolean run = true;
+        String command = "";
+
+        init();
+
+        while (run) {
+            menu();
+
+            command = input.next().toLowerCase();
+
+            if (command.equals("q")) {
+                System.out.println("Are you sure? (y or n)");
+                command = input.next().toLowerCase();
+                if (command.equals("y")) {
+                    run = false;
+                } else if (command.equals("n")) {
+                    continue;
+                } else {
+                    processCommand(command);
+                }
+            } else {
+                processCommand(command);
+            }
+
+            for (Stock s : stockList) {
+                s.randomPrice();
+            }
+        }
+        System.out.println("Thanks for playing!");
+        System.out.println("Your final balance:");
+        balance();
+        System.out.println("Your stock portfolio:");
+        System.exit(0);
     }
 
     // MODIFIES: this
     // EFFECTS: initializes stocks, stockset, input and portfolio
     private void init() {
-        //stub
+        stockList = new ArrayList<Stock>();
+    
+        Stock s1 = new Stock("Stable", 10, 100, 0);
+        Stock s2 = new Stock("In between", 10, 100, 0.15);
+        Stock s3 = new Stock("Volatile", 10, 100, 0.30);
+        stockList.add(s1);
+        stockList.add(s2);
+        stockList.add(s3);
+    
+        portfolio = new Portfolio(1000);
+    
+        input = new Scanner(System.in);
     }
 
     // MODIFIES: this
     // EFFECTS: processes user command
-    public void processCommand() {
-        //stub
+    public void processCommand(String command) {
+        switch (command) {
+            case "b":
+                balance();
+                break;
+            case "s":
+                selectStock();
+                break;
+            case "l":
+                listStock();
+                break;
+            case "c":
+                createStock();
+                break;
+            default:
+                System.out.println("Selection not valid");
+        }
     }
 
     // EFFECTS: Displays menu for user after every command
     private void menu() {
-        //stub
+        System.out.println("Commands:");
+        System.out.println("b -> View balance");
+        System.out.println("s -> Buy or sell stock");
+        System.out.println("l -> View stock list");
+        System.out.println("c -> Create stock");
+        System.out.println("q -> Quit");
     }
 
     // EFFECTS: Displays a list of all stocks names, number of shares, and current price
     public void listStock() {
-        //stub
+        for (Stock s : stockList) {
+            System.out.println("Name: " + s.getName());
+            System.out.println("Total Shares: " + s.getShares());
+            System.out.println("Current Price: " + String.format("%.2f", s.getPrice()) + "\n");
+        }
     }
 
+    // EFFECTS: Displays a list of all owned stocks
+    public void listPortfolio() {
+        for (String s : portfolio.getStockList().keySet()) {
+            System.out.println("Name: " + s);
+            System.out.println("Total Shares: " + portfolio.getStockList().get(s));
+        }
+    }
+
+    // REQUIRES: name is a stock
     // MODIFIES: this
     // EFFECTS: lets the user buy a stock
-    public void buyStock() {
-        //stub
+    public void buyStock(Stock s) {
+        System.out.println("How many shares would you like to buy?");
+        int shares = input.nextInt();
+        portfolio.buyStock(s, shares);
     }
 
+    // REQUIRES: name is a stock
     // MODIFIES: this
     // EFFECTS: lets the user sell a stock
-    public void sellStock() {
-        //stub
+    public void sellStock(Stock s) {
+        System.out.println("How many shares would you like to sell?");
+        int shares = input.nextInt();
+        portfolio.sellStock(s, shares);
     }
 
     // EFFECTS: lets the user select a stock
     public void selectStock() {
-        //stub
+        String name = input.next();
+        String command;
+        for (Stock s : stockList) {
+            if (s.getName().equals(name)) {
+                System.out.println("Would you like to buy or sell?");
+                command = input.next().toLowerCase();
+                switch (command) {
+                    case "buy":
+                        buyStock(s);
+                        break;
+                    case "sell":
+                        sellStock(s);
+                        break;
+                    default:
+                        System.out.println("Invalid command.");
+                }
+            }
+        }
     }
 
     // EFFECTS: Prints user's current balance
     public void balance() {
-        //stub
+        System.out.println("Balance: " + portfolio.getBalance());
     }
 
     // MODIFIES: this
     // EFFECTS: Creates a new stock with user input specification
     public void createStock() {
-        //stub
+        System.out.println("Name of Stock:");
+        String name = input.next();
+
+        System.out.println("Price: (Positive)");
+        double price = input.nextDouble();
+
+        System.out.println("Number of Shares (Positive Integer):");
+        int shares = input.nextInt();
+
+        System.out.println("Volatility (Between 0 and 0.3):");
+        double volatility = input.nextDouble();
+        if (!addStock(name, price, shares, volatility)) {
+            System.out.println("Invalid Stock!");
+            System.out.println("Possible reasons:");
+            System.out.println("Name taken or empty, nonpositive price or shares, volatility out of range");
+        } else {
+            System.out.println("Stock added!");
+        }
     }
 
-    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 < volatility < 0.30, name must be unique
+    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 0.30, name must be unique
     // MODIFIES: this
     // EFFECTS: Adds the new stock to stockSet
-    public void addStock(String name, double price, int shares, double volatility) {
-        //stub
+    public boolean addStock(String name, double price, int shares, double volatility) {
+        if (name.length() == 0 || price <= 0 || shares <= 0 || volatility < 0 || volatility > 0.30) {
+            return false;
+        }
+        for (Stock s : stockList) {
+            if (s.getName().equals(name)) {
+                return false;
+            }
+        }
+        stockList.add(new Stock(name, price, shares, volatility));
+        return true;
     }
 }
