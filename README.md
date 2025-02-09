@@ -7,7 +7,7 @@ The user will begin with some arbitrary amount of money, and be able to do the f
 - Create new stocks
 - Sell stocks
 
-These stocks will fluctuate up and down randomly, some more than others, giving the user different choices as they get taxed every day. The user will not be allowed to go into debt, and the game will end when the user has reached a maximum threshold, or no longer has any value. The user can also quit at any time. While this project has no practical use, I wanted to experiment with larger and smaller values of randomness, as well as to include financial aspects to my coding project, which I've recently been quite interested in. The strategic aspect of a randomized game also intrigues me.
+These stocks will fluctuate up and down randomly, some more than others, giving the user different choices as they get taxed every day. The user will not be allowed to go into debt, and the game will end when the user no longer has any value, or quits. While this project has no practical use, I wanted to experiment with larger and smaller values of randomness, as well as to include financial aspects to my coding project, which I've recently been quite interested in. The strategic aspect of a randomized game also intrigues me.
 
 
 # User Stories
