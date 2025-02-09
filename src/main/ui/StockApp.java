@@ -132,10 +132,12 @@ public class StockApp {
 
     // EFFECTS: lets the user select a stock
     public void selectStock() {
+        System.out.println("What stock would you like to buy? (Enter stock name)");
         String name = input.next();
         String command;
         for (Stock s : stockList) {
             if (s.getName().toLowerCase().equals(name.toLowerCase())) {
+                System.out.println("This stock currently costs " + String.format("%.2f", s.getPrice()));
                 System.out.println("Would you like to buy or sell?");
                 command = input.next().toLowerCase();
                 switch (command) {
@@ -148,6 +150,7 @@ public class StockApp {
                     default:
                         System.out.println("Invalid command.");
                 }
+                break;
             }
         }
     }
