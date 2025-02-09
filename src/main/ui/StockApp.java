@@ -130,7 +130,7 @@ public class StockApp {
         portfolio.sellStock(s, shares);
     }
 
-    // EFFECTS: lets the user select a stock
+    // EFFECTS: lets the user select a stock to buy or sell
     public void selectStock() {
         System.out.println("What stock would you like to buy? (Enter stock name)");
         String name = input.next();
@@ -150,9 +150,10 @@ public class StockApp {
                     default:
                         System.out.println("Invalid command.");
                 }
-                break;
+                return;
             }
         }
+        System.out.println("Sorry, we couldn't find that stock.");
     }
 
     // EFFECTS: Prints user's current balance
