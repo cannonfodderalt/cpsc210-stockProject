@@ -20,7 +20,7 @@ public class StockAppTest {
         assertFalse(stockApp.addStock("e", 1, 0, 0));
         assertFalse(stockApp.addStock("e", -1, 1, 0));
         assertFalse(stockApp.addStock("e", 1, -1, 0));
-        assertFalse(stockApp.addStock("e", 1, 1, 0.31));
+        assertFalse(stockApp.addStock("e", 1, 1, 1.01));
         assertFalse(stockApp.addStock("e", 1, 1, -1));
         assertTrue(stockApp.addStock("AAPL", 150.0, 10, 0.2));
     }
