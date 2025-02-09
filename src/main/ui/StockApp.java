@@ -90,7 +90,7 @@ public class StockApp {
 
     // EFFECTS: Displays menu for user after every command
     private void menu() {
-        System.out.println("Commands:");
+        System.out.println("\nCommands:");
         System.out.println("b -> View balance");
         System.out.println("s -> Buy or sell stock");
         System.out.println("l -> View stock list");
@@ -148,14 +148,15 @@ public class StockApp {
     public void selectStock() {
         System.out.println("What stock would you like to buy? (Enter stock name)");
         String name = input.next();
-        String command;
         for (Stock s : stockList) {
             if (s.getName().toLowerCase().equals(name.toLowerCase())) {
                 System.out.println("This stock currently costs $" + String.format("%.2f", s.getPrice()));
                 System.out.println("Would you like to buy or sell?");
-                command = input.next().toLowerCase();
+                String command = input.next().toLowerCase();
                 switch (command) {
                     case "buy":
+                        System.out.println("You have enough to buy " 
+                                + String.format("%.0f", portfolio.getBalance() / s.getPrice()));
                         buyStock(s);
                         break;
                     case "sell":
@@ -172,7 +173,7 @@ public class StockApp {
 
     // EFFECTS: Prints user's current balance
     public void balance() {
-        System.out.println("Balance: " + portfolio.getBalance());
+        System.out.println("Balance: " + String.format("%.2f", portfolio.getBalance()));
     }
 
     // MODIFIES: this
