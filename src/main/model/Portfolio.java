@@ -38,19 +38,27 @@ public class Portfolio {
         this.balance -= balance;
     }
 
-    // REQUIRES amount > 0, s.getShares() > amount + shares owned
+    // REQUIRES amount > 0
     // MODIFIES: this
     // EFFECTS: Add amount to num stocks owned in stockList
     //          If stock not in stockList, add stock with amount shares
     public void buyStock(Stock s, int amount) {
         if (!this.stockList.containsKey(s.getName())) {
+            if (s.getShares() < amount) {
+                System.out.println("Sorry! There are not enough shares for you to buy!");
+                return;
+            }
             this.stockList.put(s.getName(), amount);
         } else {
-            this.stockList.put(s.getName(), this.stockList.get(s.getName()) + amount);
+            if (s.getShares() < this.stockList.get(s.getName()) + amount) {
+                System.out.println("Sorry! There are not enough shares remaining for you to buy!");
+                return;
+            }
+            this.stockList.put(s.getName(), this.stockList.get(s.getName()) + amount)   ;
         }
     }
 
-    // REQUIRES amount > 0, num of stock - amount >= 0
+    // REQUIRES amount > 0
     // MODIFIES: this
     // EFFECTS: Subtract amount to num stocks owned in stockList
     //          If stock has 0 shares, remove from hashmap
@@ -58,6 +66,10 @@ public class Portfolio {
         if (this.stockList.get(s.getName()) == amount) {
             this.stockList.remove(s.getName());
         } else {
+            if (this.stockList.get(s.getName()) < amount) {
+                System.out.println("You don't have that many shares!");
+                return;
+            }
             this.stockList.put(s.getName(), this.stockList.get(s.getName()) - amount);
         }
     }
