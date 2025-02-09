@@ -162,10 +162,12 @@ public class StockApp {
                 System.out.println("This stock currently costs $" + String.format("%.2f", s.getPrice()));
                 System.out.println("Would you like to buy or sell?");
                 String command = input.next().toLowerCase();
+                double sharesRemaining = s.getShares() - portfolio.getStockList().get(name);
                 switch (command) {
                     case "buy":
                         System.out.println("You have enough to buy " 
-                                + String.format("%.0f", portfolio.getBalance() / s.getPrice()));
+                                + String.format("%.0f", Math.min(sharesRemaining, 
+                                                                portfolio.getBalance() / s.getPrice())));
                         buyStock(s);
                         break;
                     case "sell":
