@@ -162,24 +162,35 @@ public class StockApp {
                 System.out.println("This stock currently costs $" + String.format("%.2f", s.getPrice()));
                 System.out.println("Would you like to buy or sell?");
                 String command = input.next().toLowerCase();
-                double sharesRemaining = s.getShares() - portfolio.getStockList().get(name);
-                switch (command) {
-                    case "buy":
-                        System.out.println("You have enough to buy " 
-                                + String.format("%.0f", Math.min(sharesRemaining, 
-                                                                portfolio.getBalance() / s.getPrice())));
-                        buyStock(s);
-                        break;
-                    case "sell":
-                        sellStock(s);
-                        break;
-                    default:
-                        System.out.println("Invalid command.");
+                double sharesRemaining;
+                if (!portfolio.getStockList().containsKey(s.getName())) {
+                    sharesRemaining = s.getShares();
+                } else {
+                    sharesRemaining = s.getShares() - portfolio.getStockList().get(name);
                 }
+                buyOrSell(s, command, name, sharesRemaining);
                 return;
             }
         }
         System.out.println("Sorry, we couldn't find that stock.");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Buys or sells a stock based on parameters given
+    private void buyOrSell(Stock s, String command, String name, double sharesRemaining) {
+        switch (command) {
+            case "buy":
+                System.out.println("You have enough to buy " 
+                        + String.format("%.0f", Math.min(sharesRemaining, 
+                                                        portfolio.getBalance() / s.getPrice())));
+                buyStock(s);
+                break;
+            case "sell":
+                sellStock(s);
+                break;
+            default:
+                System.out.println("Invalid command.");
+        }
     }
 
     // EFFECTS: Prints user's current balance
