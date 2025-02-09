@@ -148,7 +148,7 @@ public class StockApp {
         String name = input.next();
         String command;
         for (Stock s : stockList) {
-            if (s.getName().equals(name)) {
+            if (s.getName().toLowerCase().equals(name.toLowerCase())) {
                 System.out.println("Would you like to buy or sell?");
                 command = input.next().toLowerCase();
                 switch (command) {
@@ -201,7 +201,7 @@ public class StockApp {
             return false;
         }
         for (Stock s : stockList) {
-            if (s.getName().equals(name)) {
+            if (s.getName().toLowerCase().equals(name.toLowerCase())) {
                 return false;
             }
         }
