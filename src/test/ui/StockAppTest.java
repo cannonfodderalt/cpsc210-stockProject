@@ -15,7 +15,7 @@ public class StockAppTest {
     @Test
     public void testAddStock() {
         assertFalse(stockApp.addStock("", 1, 1, 0));
-        assertFalse(stockApp.addStock("Stable", 1, 1, 0));
+        assertFalse(stockApp.addStock("STBL", 1, 1, 0));
         assertFalse(stockApp.addStock("e", 0, 1, 0));
         assertFalse(stockApp.addStock("e", 1, 0, 0));
         assertFalse(stockApp.addStock("e", -1, 1, 0));
