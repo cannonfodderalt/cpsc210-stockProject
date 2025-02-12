@@ -28,6 +28,7 @@ public class StockApp {
         boolean run = true;
         String command = "";
         init();
+        introduce();
         while (run) {
             menu();
             command = input.next().toLowerCase();
@@ -52,7 +53,6 @@ public class StockApp {
     private void init() {
         stockList = new ArrayList<Stock>();
         input = new Scanner(System.in);
-        introduce();
     
         Stock s1 = new Stock("STBL", 10, 100, 0);
         Stock s2 = new Stock("BTWN", 10, 100, 0.15);
