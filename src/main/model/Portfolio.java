@@ -47,28 +47,25 @@ public class Portfolio {
         if (!this.stockList.containsKey(s.getName())) {
             if (s.getShares() < amount) {
                 System.out.println("Sorry! There are not enough shares for you to buy!");
-                return;
             }
             if (s.getPrice() * amount > balance) {
                 System.out.println("You don't have enough balance to buy these stocks!");
-                return;
             } else {
                 this.stockList.put(s.getName(), amount);
                 decreaseBalance(s.getPrice() * amount);
+                System.out.println("Thank you for buying " + amount + " shares of " + s.getName() + ".");
             }
         } else {
             if (s.getShares() < this.stockList.get(s.getName()) + amount) {
                 System.out.println("Sorry! There are not enough shares remaining for you to buy!");
-                return;
             } else if (s.getPrice() * amount > balance) {
                 System.out.println("You don't have enough balance to buy these stocks!");
-                return;
             } else {
                 this.stockList.put(s.getName(), this.stockList.get(s.getName()) + amount);
                 decreaseBalance(s.getPrice() * amount);
+                System.out.println("Thank you for buying " + amount + " shares of " + s.getName() + ".");
             }
         }
-        System.out.println("Thank you for buying " + amount + " shares of " + s.getName() + ".");
     }
 
     // REQUIRES amount > 0
