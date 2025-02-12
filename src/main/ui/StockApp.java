@@ -167,7 +167,7 @@ public class StockApp {
 
     // EFFECTS: lets the user select a stock to buy or sell
     public void selectStock() {
-        System.out.println("What stock would you like to buy? (Enter stock name)");
+        System.out.println("What stock would you like to trade? (Enter stock name)");
         String name = input.next().toUpperCase();
         for (Stock s : stockList) {
             if (s.getName().equals(name)) {

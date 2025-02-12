@@ -68,7 +68,7 @@ public class Portfolio {
                 decreaseBalance(s.getPrice() * amount);
             }
         }
-        System.out.println("Thank you for buying " + amount + " shares of " + s.getName());
+        System.out.println("Thank you for buying " + amount + " shares of " + s.getName() + ".");
     }
 
     // REQUIRES amount > 0
