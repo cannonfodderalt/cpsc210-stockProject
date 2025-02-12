@@ -113,8 +113,7 @@ public class StockApp {
         System.out.println("q -> Quit");
     }
 
-    // EFFECTS: Displays a list of all stocks names, number of shares, and current
-    // price
+    // EFFECTS: Displays a list of all stocks names, number of shares, and current price
     public void listStock() {
         int count = 0;
         for (Stock s : stockList) {
@@ -150,7 +149,6 @@ public class StockApp {
         return total;
     }
 
-    // REQUIRES: name is a stock
     // MODIFIES: this
     // EFFECTS: lets the user buy a stock
     public void buyStock(Stock s) throws InputMismatchException {
@@ -159,7 +157,6 @@ public class StockApp {
         portfolio.buyStock(s, shares);
     }
 
-    // REQUIRES: name is a stock
     // MODIFIES: this
     // EFFECTS: lets the user sell a stock
     public void sellStock(Stock s) throws InputMismatchException {
