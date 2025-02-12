@@ -51,7 +51,7 @@ public class StockApp {
     // EFFECTS: initializes stocks, stockset, input and portfolio
     private void init() {
         stockList = new ArrayList<Stock>();
-
+        input = new Scanner(System.in);
         introduce();
     
         Stock s1 = new Stock("STBL", 10, 100, 0);
@@ -62,8 +62,6 @@ public class StockApp {
         stockList.add(s3);
     
         portfolio = new Portfolio(1000);
-    
-        input = new Scanner(System.in);
     }
 
     // EFFECTS: introduces the user to the program
@@ -75,9 +73,7 @@ public class StockApp {
         System.out.println("VOLT: the volatile stock. This stock rapidly changes its value.");
         System.out.println("BTWN: the semi-stable stock. This stock changes its value in between the two others.");
         System.out.println("Press enter to start playing");
-        Scanner s = new Scanner(System.in);
-        s.nextLine();
-        s.close();
+        input.nextLine();
     }
 
     // MODIFIES: this
