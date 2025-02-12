@@ -47,8 +47,7 @@ public class Portfolio {
         if (!this.stockList.containsKey(s.getName())) {
             if (s.getShares() < amount) {
                 System.out.println("Sorry! There are not enough shares for you to buy!");
-            }
-            if (s.getPrice() * amount > balance) {
+            } else if (s.getPrice() * amount > balance) {
                 System.out.println("You don't have enough balance to buy these stocks!");
             } else {
                 this.stockList.put(s.getName(), amount);
