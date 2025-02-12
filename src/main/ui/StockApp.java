@@ -52,9 +52,9 @@ public class StockApp {
     private void init() {
         stockList = new ArrayList<Stock>();
     
-        Stock s1 = new Stock("Stable", 10, 100, 0);
-        Stock s2 = new Stock("In between", 10, 100, 0.15);
-        Stock s3 = new Stock("Volatile", 10, 100, 0.30);
+        Stock s1 = new Stock("STBL", 10, 100, 0);
+        Stock s2 = new Stock("BTWN", 10, 100, 0.15);
+        Stock s3 = new Stock("VOLT", 10, 100, 0.30);
         stockList.add(s1);
         stockList.add(s2);
         stockList.add(s3);
@@ -156,9 +156,9 @@ public class StockApp {
     // EFFECTS: lets the user select a stock to buy or sell
     public void selectStock() {
         System.out.println("What stock would you like to buy? (Enter stock name)");
-        String name = input.next();
+        String name = input.next().toUpperCase();
         for (Stock s : stockList) {
-            if (s.getName().toLowerCase().equals(name.toLowerCase())) {
+            if (s.getName().equals(name)) {
                 System.out.println("This stock currently costs $" + String.format("%.2f", s.getPrice()));
                 System.out.println("Would you like to buy or sell?");
                 String command = input.next().toLowerCase();
@@ -168,7 +168,7 @@ public class StockApp {
                 } else {
                     sharesRemaining = s.getShares() - portfolio.getStockList().get(name);
                 }
-                buyOrSell(s, command, name, sharesRemaining);
+                buyOrSell(s, command, sharesRemaining);
                 return;
             }
         }
@@ -177,7 +177,7 @@ public class StockApp {
 
     // MODIFIES: this
     // EFFECTS: Buys or sells a stock based on parameters given
-    private void buyOrSell(Stock s, String command, String name, double sharesRemaining) {
+    private void buyOrSell(Stock s, String command, double sharesRemaining) {
         switch (command) {
             case "buy":
                 System.out.println("You have enough to buy " 
@@ -203,7 +203,7 @@ public class StockApp {
     // EFFECTS: Creates a new stock with user input specification
     public void createStock() {
         System.out.println("Name of Stock:");
-        String name = input.next();
+        String name = input.next().toUpperCase();
 
         System.out.println("Price: (Positive)");
         double price = input.nextDouble();
@@ -230,7 +230,7 @@ public class StockApp {
             return false;
         }
         for (Stock s : stockList) {
-            if (s.getName().toLowerCase().equals(name.toLowerCase())) {
+            if (s.getName().equals(name)) {
                 return false;
             }
         }
