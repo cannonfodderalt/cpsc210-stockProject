@@ -51,6 +51,8 @@ public class StockApp {
     // EFFECTS: initializes stocks, stockset, input and portfolio
     private void init() {
         stockList = new ArrayList<Stock>();
+
+        introduce();
     
         Stock s1 = new Stock("STBL", 10, 100, 0);
         Stock s2 = new Stock("BTWN", 10, 100, 0.15);
@@ -62,6 +64,20 @@ public class StockApp {
         portfolio = new Portfolio(1000);
     
         input = new Scanner(System.in);
+    }
+
+    // EFFECTS: introduces the user to the program
+    private void introduce() {
+        System.out.println("Welcome to Stock Simulator!");
+        System.out.println("Here, you can buy, sell, or even create your own stocks!");
+        System.out.println("There are three stocks set up:");
+        System.out.println("STBL: the stable stock. This stock never changes its value.");
+        System.out.println("VOLT: the volatile stock. This stock rapidly changes its value.");
+        System.out.println("BTWN: the semi-stable stock. This stock changes its value in between the two others.");
+        System.out.println("Press enter to start playing");
+        Scanner s = new Scanner(System.in);
+        s.nextLine();
+        s.close();
     }
 
     // MODIFIES: this
@@ -255,6 +271,7 @@ public class StockApp {
         System.out.println("\nYour stock portfolio:");
         total += listPortfolio();
         System.out.println("Total net worth: $" + String.format("%.2f", total));
+        System.out.println("Thanks for playing!");
         System.exit(0);
     }
 }
