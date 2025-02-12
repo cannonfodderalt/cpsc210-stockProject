@@ -51,6 +51,7 @@ public class Portfolio {
             }
             if (s.getPrice() * amount > balance) {
                 System.out.println("You don't have enough balance to buy these stocks!");
+                return;
             } else {
                 this.stockList.put(s.getName(), amount);
                 decreaseBalance(s.getPrice() * amount);
@@ -61,11 +62,13 @@ public class Portfolio {
                 return;
             } else if (s.getPrice() * amount > balance) {
                 System.out.println("You don't have enough balance to buy these stocks!");
+                return;
             } else {
                 this.stockList.put(s.getName(), this.stockList.get(s.getName()) + amount);
                 decreaseBalance(s.getPrice() * amount);
             }
         }
+        System.out.println("Thank you for buying " + amount + " shares of " + s.getName());
     }
 
     // REQUIRES amount > 0
@@ -80,10 +83,12 @@ public class Portfolio {
         } else {
             if (this.stockList.get(s.getName()) < amount) {
                 System.out.println("You don't have that many shares!");
+                return;
             } else {
                 this.stockList.put(s.getName(), this.stockList.get(s.getName()) - amount);
                 increaseBalance(s.getPrice() * amount);
             }
         }
+        System.out.println(amount + " shares of " + s.getName() + " sold!");
     }
 }
