@@ -180,7 +180,7 @@ public class StockApp {
                 } else {
                     sharesRemaining = s.getShares() - portfolio.getStockList().get(name);
                 }
-                buyOrSell(s, command, sharesRemaining);
+                buyOrSell(s, command, name, sharesRemaining);
                 return;
             }
         }
@@ -189,7 +189,7 @@ public class StockApp {
 
     // MODIFIES: this
     // EFFECTS: Buys or sells a stock based on parameters given
-    private void buyOrSell(Stock s, String command, double sharesRemaining) {
+    private void buyOrSell(Stock s, String command, String name, double sharesRemaining) {
         boolean validInput = false;
         while (!validInput) {
             try {
@@ -201,6 +201,7 @@ public class StockApp {
                         buyStock(s);
                         break;
                     case "sell":
+                        System.out.println("You currently have " + portfolio.getStockList().get(name) + " stocks.");
                         sellStock(s);
                         break;
                     default:
