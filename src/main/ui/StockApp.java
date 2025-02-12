@@ -7,6 +7,7 @@ import model.Portfolio;
 import model.Stock;
 
 // Stock application
+// Used TellerApp processCommand, runTeller, init, displayMenu
 public class StockApp {
     private ArrayList<Stock> stockList; // list of all stocks
     private Portfolio portfolio;     // user account
