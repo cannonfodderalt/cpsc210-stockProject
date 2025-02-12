@@ -1,6 +1,7 @@
 package ui;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 import model.Portfolio;
@@ -10,8 +11,8 @@ import model.Stock;
 // Used TellerApp processCommand, runTeller, init, displayMenu
 public class StockApp {
     private ArrayList<Stock> stockList; // list of all stocks
-    private Portfolio portfolio;     // user account
-    private Scanner input;           // Used to get input
+    private Portfolio portfolio; // user account
+    private Scanner input; // Used to get input
 
     // EFFECTS: runs the stock application
     public StockApp() {
@@ -54,14 +55,14 @@ public class StockApp {
     private void init() {
         stockList = new ArrayList<Stock>();
         input = new Scanner(System.in);
-    
+
         Stock s1 = new Stock("STBL", 10, 100, 0);
         Stock s2 = new Stock("BTWN", 10, 100, 0.15);
         Stock s3 = new Stock("VOLT", 10, 100, 0.30);
         stockList.add(s1);
         stockList.add(s2);
         stockList.add(s3);
-    
+
         portfolio = new Portfolio(1000);
     }
 
@@ -112,7 +113,8 @@ public class StockApp {
         System.out.println("q -> Quit");
     }
 
-    // EFFECTS: Displays a list of all stocks names, number of shares, and current price
+    // EFFECTS: Displays a list of all stocks names, number of shares, and current
+    // price
     public void listStock() {
         int count = 0;
         for (Stock s : stockList) {
@@ -151,7 +153,7 @@ public class StockApp {
     // REQUIRES: name is a stock
     // MODIFIES: this
     // EFFECTS: lets the user buy a stock
-    public void buyStock(Stock s) {
+    public void buyStock(Stock s) throws InputMismatchException {
         System.out.println("How many shares would you like to buy?");
         int shares = input.nextInt();
         portfolio.buyStock(s, shares);
@@ -160,7 +162,7 @@ public class StockApp {
     // REQUIRES: name is a stock
     // MODIFIES: this
     // EFFECTS: lets the user sell a stock
-    public void sellStock(Stock s) {
+    public void sellStock(Stock s) throws InputMismatchException {
         System.out.println("How many shares would you like to sell?");
         int shares = input.nextInt();
         portfolio.sellStock(s, shares);
@@ -191,24 +193,33 @@ public class StockApp {
     // MODIFIES: this
     // EFFECTS: Buys or sells a stock based on parameters given
     private void buyOrSell(Stock s, String command, double sharesRemaining) {
-        switch (command) {
-            case "buy":
-                System.out.println("You have enough to buy " 
-                        + String.format("%.0f", Math.min(sharesRemaining, 
-                                                        portfolio.getBalance() / s.getPrice())));
-                buyStock(s);
-                break;
-            case "sell":
-                sellStock(s);
-                break;
-            default:
-                System.out.println("Invalid command.");
+        boolean validInput = false;
+        while (!validInput) {
+            try {
+                switch (command) {
+                    case "buy":
+                        System.out.println("You have enough to buy "
+                                + String.format("%.0f", Math.min(sharesRemaining,
+                                        portfolio.getBalance() / s.getPrice())));
+                        buyStock(s);
+                        break;
+                    case "sell":
+                        sellStock(s);
+                        break;
+                    default:
+                        System.out.println("Invalid command.");
+                }
+                validInput = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid number of shares.");
+                input.next();
+            }
         }
     }
 
     // EFFECTS: Prints user's current balance
     public double balance() {
-        System.out.println("Balance: " + String.format("%.2f", portfolio.getBalance()));
+        System.out.println("Balance: $" + String.format("%.2f", portfolio.getBalance()));
         return portfolio.getBalance();
     }
 
@@ -235,7 +246,8 @@ public class StockApp {
         }
     }
 
-    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 1.00, name must be unique
+    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 1.00,
+    // name must be unique
     // MODIFIES: this
     // EFFECTS: Adds the new stock to stockSet
     public boolean addStock(String name, double price, int shares, double volatility) {
