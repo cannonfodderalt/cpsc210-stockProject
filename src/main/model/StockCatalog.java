@@ -45,9 +45,6 @@ public class StockCatalog {
         JSONArray jsonArray = new JSONArray();
 
         for (Stock s : stockList) {
-            if(s.getName() == "STBL" || s.getName() == "BTWN" || s.getName() == "VOLT") {
-                continue;
-            }
             jsonArray.put(s.toJson());
         }
 
