@@ -18,3 +18,5 @@ These stocks will fluctuate up and down randomly, some more than others, giving 
 - As a user, I want to be able to add stocks to my portfolio
 - As a user, I want to be able to remove stocks from my portfolio
 - As a user, I want to be able to add a new stock to the buy menu
+- As a user, when I select the quit option, I want to be reminded to save my portfolio to file and have the option to do so
+- As a user, when I start the application, I want to be given the option to load my portfolio from file.
