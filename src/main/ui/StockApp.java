@@ -20,7 +20,7 @@ public class StockApp {
     private JsonReader jsonReader;
 
     // EFFECTS: runs the stock application
-    public StockApp() {
+    public StockApp() throws FileNotFoundException {
         jsonWriter = new JsonWriter("./data/portfolio.json", "./data/stockCatalog.json");
         jsonReader = new JsonReader("./data/portfolio.json", "./data/stockCatalog.json");
         runApp();
