@@ -95,7 +95,7 @@ public class Portfolio {
     // EFFECTS: returns portfolio as json
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("balance", String.format("%.2f", balance));
+        json.put("balance", Double.parseDouble(String.format("%.2f", balance)));
         json.put("stocks", stocksToJson());
         return json;
     }

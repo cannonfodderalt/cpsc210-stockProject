@@ -34,12 +34,12 @@ class JsonWriterTest {
             writer.close();
 
             JsonReader reader = new JsonReader("./data/writer/testEmptyPortfolio.json",
-            "./data/writer/testGeneralStockCatalog.json");
+            "./data/writer/testEmptyStockCatalog.json");
             p = reader.portfolioRead();
             s = reader.stockCatalogRead();
             assertEquals(1000, p.getBalance());
-            assertNull(p.getStockList());
-            assertNull(s.getStockList());
+            assertTrue(p.getStockList().isEmpty());
+            assertTrue(s.getStockList().isEmpty());
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
@@ -63,7 +63,7 @@ class JsonWriterTest {
             "./data/writer/testGeneralStockCatalog.json");
             p = reader.portfolioRead();
             s = reader.stockCatalogRead();
-            assertEquals(1000, p.getBalance());
+            assertEquals(500, p.getBalance());
             assertFalse(p.getStockList().containsKey("abc"));
             assertTrue(p.getStockList().containsKey("AAPL"));
             assertTrue(p.getStockList().containsKey("STBL"));
