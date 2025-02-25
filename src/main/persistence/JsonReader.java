@@ -13,16 +13,23 @@ import org.json.*;
 
 // Represents a reader that reads portfolio and stock catalog from JSON data stored in file
 public class JsonReader {
-    private String source;
+    private String portfolioSource;
+    private String stockCatalogSource;
 
     // EFFECTS: constructs reader to read from source file
-    public JsonReader(String source) {
+    public JsonReader(String portfolioSource, String stockCatalogSource) {
         //stub
     }
 
     // EFFECTS: reads portfolio from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public Portfolio read() throws IOException {
+    public Portfolio portfolioRead() throws IOException {
+        return null;
+    }
+
+    // EFFECTS: reads stockCatalog from file and returns it;
+    // throws IOException if an error occurs reading data from file
+    public StockCatalog stockCatalogRead() throws IOException {
         return null;
     }
 
