@@ -13,7 +13,8 @@ class JsonWriterTest {
     void testWriterInvalidFile() {
         try {
             Portfolio p = new Portfolio(1000);
-            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
+            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json",
+            "./data/testGeneralStockCatalog.json");
             writer.open();
             fail("IOException was expected");
         } catch (IOException e) {
@@ -26,12 +27,14 @@ class JsonWriterTest {
         try {
             Portfolio p = new Portfolio(1000);
             StockCatalog s = new StockCatalog();
-            JsonWriter writer = new JsonWriter("./data/testEmptyPortfolio.json");
+            JsonWriter writer = new JsonWriter("./data/writer/testEmptyPortfolio.json",
+            "./data/writer/testEmptyStockCatalog.json");
             writer.open();
             writer.write(p, s);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testEmptyPortfolio.json");
+            JsonReader reader = new JsonReader("./data/writer/testEmptyPortfolio.json",
+            "./data/writer/testGeneralStockCatalog.json");
             p = reader.read();
             assertEquals(1000, p.getBalance());
             assertNull(p.getStockList());
@@ -49,12 +52,14 @@ class JsonWriterTest {
             s.addStock("AAPL", 150.0, 10, 0.2);
             p.getStockList().put("STBL", 5);
             p.getStockList().put("AAPL", 10);
-            JsonWriter writer = new JsonWriter("./data/testGeneralPortfolio.json");
+            JsonWriter writer = new JsonWriter("./data/writer/testGeneralPortfolio.json", 
+            "./data/writer/testGeneralStockCatalog.json");
             writer.open();
             writer.write(p, s);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testGeneralPortfolio.json");
+            JsonReader reader = new JsonReader("./data/writer/testGeneralPortfolio.json",
+            "./data/writer/testGeneralStockCatalog.json");
             p = reader.read();
             assertEquals(1000, p.getBalance());
             assertFalse(p.getStockList().containsKey("abc"));
