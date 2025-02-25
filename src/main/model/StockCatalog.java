@@ -1,6 +1,10 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Map;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 // Represents full stock catalog
 public class StockCatalog {
@@ -29,5 +33,25 @@ public class StockCatalog {
         }
         stockList.add(new Stock(name, price, shares, volatility));
         return true;
+    }
+
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("catalog", stocksToJson());
+        return json;
+    }
+
+    // EFFECTS: returns catalog as json
+    private JSONArray stocksToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Stock s : stockList) {
+            if(s.getName() == "STBL" || s.getName() == "BTWN" || s.getName() == "VOLT") {
+                continue;
+            }
+            jsonArray.put(s.toJson());
+        }
+
+        return jsonArray;
     }
 }

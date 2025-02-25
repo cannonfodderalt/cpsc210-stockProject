@@ -1,6 +1,10 @@
 package model;
 
 import java.util.HashMap;
+import java.util.Map;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 // Represents a portfolio with a balance ($) and stock list (Symbol, Num. Owned)
 public class Portfolio {
@@ -86,5 +90,27 @@ public class Portfolio {
             }
         }
         System.out.println(amount + " shares of " + s.getName() + " sold!");
+    }
+
+    // EFFECTS: returns portfolio as json
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("balance", String.format("%.2f", balance));
+        json.put("stocks", stocksToJson());
+        return json;
+    }
+
+    // EFFECTS: returns things in this workroom as a JSON array
+    private JSONArray stocksToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Map.Entry<String, Integer> stock : stockList.entrySet()) {
+            JSONObject stockJson = new JSONObject();
+            stockJson.put("symbol", stock.getKey());
+            stockJson.put("quantity", stock.getValue());
+            jsonArray.put(stockJson);
+        }
+
+        return jsonArray;
     }
 }

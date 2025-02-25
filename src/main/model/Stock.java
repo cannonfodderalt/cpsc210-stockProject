@@ -1,5 +1,6 @@
 package model;
 
+import org.json.JSONObject;
 
 // Represents a stock with a name, value, number of shares, volatility level (percentage of total)
 public class Stock {
@@ -56,5 +57,15 @@ public class Stock {
         this.random = (Math.random() * 2 * this.volatility) - this.volatility;
         // since its a percentage, times by share price
         this.price += (this.price * this.random);
+    }
+
+    // EFFECTS: returns stock as json
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("price", price);
+        json.put("shares", shares);
+        json.put("volatility", volatility);
+        return json;
     }
 }
