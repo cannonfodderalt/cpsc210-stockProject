@@ -1,0 +1,13 @@
+{
+    "balance": 1000.00,
+    "stocks": [
+        {
+            "symbol": "STBL",
+            "quantity": 10
+        },
+        {
+            "symbol": "VOLT",
+            "quantity": 5
+        }
+    ]
+}
