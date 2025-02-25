@@ -1,15 +1,16 @@
-package ui;
+package model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.*;
 
-public class StockAppTest {
-    private StockApp stockApp;
+public class StockCatalogTest {
+    private StockCatalog stockApp;
 
     @BeforeEach
     public void runBefore() {
-        stockApp = new StockApp(true);
+        stockApp = new StockCatalog();
+        stockApp.getStockList().add(new Stock("STBL", 10, 100, 0));
     }
 
     @Test

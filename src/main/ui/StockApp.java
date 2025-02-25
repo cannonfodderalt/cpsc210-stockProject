@@ -1,27 +1,20 @@
 package ui;
 
-import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-import model.Portfolio;
-import model.Stock;
+import model.*;
 
 // Stock application
 // Used TellerApp processCommand, runTeller, init, displayMenu
 public class StockApp {
-    private ArrayList<Stock> stockList; // list of all stocks
+    private StockCatalog stockList; // list of all stocks
     private Portfolio portfolio; // user account
     private Scanner input; // Used to get input
 
     // EFFECTS: runs the stock application
     public StockApp() {
         runApp();
-    }
-
-    // Constructor created for testing purposes
-    public StockApp(boolean a) {
-        init();
     }
 
     // MODIFIES: this
@@ -53,15 +46,15 @@ public class StockApp {
     // MODIFIES: this
     // EFFECTS: initializes stocks, stockset, input and portfolio
     private void init() {
-        stockList = new ArrayList<Stock>();
+        stockList = new StockCatalog();
         input = new Scanner(System.in);
 
         Stock s1 = new Stock("STBL", 10, 100, 0);
         Stock s2 = new Stock("BTWN", 10, 100, 0.15);
         Stock s3 = new Stock("VOLT", 10, 100, 0.30);
-        stockList.add(s1);
-        stockList.add(s2);
-        stockList.add(s3);
+        stockList.getStockList().add(s1);
+        stockList.getStockList().add(s2);
+        stockList.getStockList().add(s3);
 
         portfolio = new Portfolio(1000);
     }
@@ -116,7 +109,7 @@ public class StockApp {
     // EFFECTS: Displays a list of all stocks names, number of shares, and current price
     public void listStock() {
         int count = 0;
-        for (Stock s : stockList) {
+        for (Stock s : stockList.getStockList()) {
             System.out.println("Name: " + s.getName());
             System.out.println("Total Shares: " + s.getShares());
             System.out.println("Current Price: $" + String.format("%.2f", s.getPrice()) + "\n");
@@ -133,7 +126,7 @@ public class StockApp {
         for (String s : portfolio.getStockList().keySet()) {
             System.out.println("Name: " + s);
             System.out.println("Shares: " + portfolio.getStockList().get(s));
-            for (Stock stock : stockList) {
+            for (Stock stock : stockList.getStockList()) {
                 if (stock.getName().equals(s)) {
                     System.out.println("Price: $" + String.format("%.2f", stock.getPrice()) + "\n");
                     total += stock.getPrice() * portfolio.getStockList().get(s);
@@ -169,7 +162,7 @@ public class StockApp {
     public void selectStock() {
         System.out.println("What stock would you like to trade? (Enter stock name)");
         String name = input.next().toUpperCase();
-        for (Stock s : stockList) {
+        for (Stock s : stockList.getStockList()) {
             if (s.getName().equals(name)) {
                 System.out.println("This stock currently costs $" + String.format("%.2f", s.getPrice()));
                 System.out.println("Would you like to buy or sell?");
@@ -235,7 +228,7 @@ public class StockApp {
 
         System.out.println("Volatility (Between 0 and 1.0):");
         double volatility = input.nextDouble();
-        if (!addStock(name, price, shares, volatility)) {
+        if (!stockList.addStock(name, price, shares, volatility)) {
             System.out.println("Invalid Stock!");
             System.out.println("Possible reasons:");
             System.out.println("Name taken or empty, nonpositive price or shares, volatility out of range");
@@ -244,27 +237,10 @@ public class StockApp {
         }
     }
 
-    // REQUIRES: name.length() > 0, price > 0, shares > 0, 0 <= volatility <= 1.00,
-    // name must be unique
-    // MODIFIES: this
-    // EFFECTS: Adds the new stock to stockSet
-    public boolean addStock(String name, double price, int shares, double volatility) {
-        if (name.length() == 0 || price <= 0 || shares <= 0 || volatility < 0 || volatility > 1.0) {
-            return false;
-        }
-        for (Stock s : stockList) {
-            if (s.getName().equals(name)) {
-                return false;
-            }
-        }
-        stockList.add(new Stock(name, price, shares, volatility));
-        return true;
-    }
-
     // MODIFIES: this
     // EFFECTS: changes all stocks based on their volatility level
     public void changePrice() {
-        for (Stock s : stockList) {
+        for (Stock s : stockList.getStockList()) {
             s.randomPrice();
         }
     }
