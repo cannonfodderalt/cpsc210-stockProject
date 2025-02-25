@@ -35,7 +35,8 @@ class JsonWriterTest {
 
             JsonReader reader = new JsonReader("./data/writer/testEmptyPortfolio.json",
             "./data/writer/testGeneralStockCatalog.json");
-            p = reader.read();
+            p = reader.portfolioRead();
+            s = reader.stockCatalogRead();
             assertEquals(1000, p.getBalance());
             assertNull(p.getStockList());
             assertNull(s.getStockList());
@@ -60,7 +61,8 @@ class JsonWriterTest {
 
             JsonReader reader = new JsonReader("./data/writer/testGeneralPortfolio.json",
             "./data/writer/testGeneralStockCatalog.json");
-            p = reader.read();
+            p = reader.portfolioRead();
+            s = reader.stockCatalogRead();
             assertEquals(1000, p.getBalance());
             assertFalse(p.getStockList().containsKey("abc"));
             assertTrue(p.getStockList().containsKey("AAPL"));
