@@ -1,9 +1,13 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Stock application
 // Used TellerApp processCommand, runTeller, init, displayMenu
@@ -12,8 +16,13 @@ public class StockApp {
     private Portfolio portfolio; // user account
     private Scanner input; // Used to get input
 
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+
     // EFFECTS: runs the stock application
     public StockApp() {
+        jsonWriter = new JsonWriter("./data/portfolio.json", "./data/stockCatalog.json");
+        jsonReader = new JsonReader("./data/portfolio.json", "./data/stockCatalog.json");
         runApp();
     }
 
@@ -28,12 +37,11 @@ public class StockApp {
             menu();
             command = input.next().toLowerCase();
             if (command.equals("q")) {
-                System.out.println("Are you sure? (y or n)");
+                run = false;
+                System.out.println("Do you want to save? (y)");
                 command = input.next().toLowerCase();
                 if (command.equals("y")) {
-                    run = false;
-                } else if (command.equals("n")) {
-                    continue;
+                    saveApp();
                 }
             } else {
                 processCommand(command);
@@ -59,7 +67,7 @@ public class StockApp {
         portfolio = new Portfolio(1000);
     }
 
-    // EFFECTS: introduces the user to the program
+    // EFFECTS: introduces the user to the program, loads data if specified
     private void introduce() {
         System.out.println("Welcome to Stock Simulator!");
         System.out.println("Here, you can buy, sell, or even create your own stocks!");
@@ -67,8 +75,36 @@ public class StockApp {
         System.out.println("STBL: the stable stock. This stock never changes its value.");
         System.out.println("VOLT: the volatile stock. This stock rapidly changes its value.");
         System.out.println("BTWN: the semi-stable stock. This stock changes its value in between the two others.");
-        System.out.println("Press enter to start playing");
-        input.nextLine();
+        System.out.println("Press enter to start playing.");
+        System.out.println("Alternatively, type load to load previous save data!");
+        String command = input.nextLine().toLowerCase();
+        if (command.equals("load")) {
+            loadApp();
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads portfolio and stock catalog from file
+    public void loadApp() {
+        try {
+            portfolio = jsonReader.portfolioRead();
+            stockList = jsonReader.stockCatalogRead();
+            System.out.println("Loaded portfolio from save");
+        } catch (IOException e) {
+            System.out.println("Unable to read from file");
+        }
+    }
+
+    // EFFECTS: saves the workroom to file
+    private void saveApp() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(portfolio, stockList);
+            jsonWriter.close();
+            System.out.println("Data saved!");
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file.");
+        }
     }
 
     // MODIFIES: this

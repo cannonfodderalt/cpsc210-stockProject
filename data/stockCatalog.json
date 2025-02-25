@@ -1,0 +1,20 @@
+{"catalog": [
+    {
+        "shares": 100,
+        "price": 10,
+        "name": "STBL",
+        "volatility": 0
+    },
+    {
+        "shares": 100,
+        "price": 10,
+        "name": "BTWN",
+        "volatility": 0.15
+    },
+    {
+        "shares": 100,
+        "price": 10,
+        "name": "VOLT",
+        "volatility": 0.3
+    }
+]}
