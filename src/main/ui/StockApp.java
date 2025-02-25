@@ -197,7 +197,7 @@ public class StockApp {
                     case "buy":
                         System.out.println("You have enough to buy "
                                 + String.format("%.0f", Math.min(sharesRemaining,
-                                        portfolio.getBalance() / s.getPrice())));
+                                        Math.floor(portfolio.getBalance() / s.getPrice()))));
                         buyStock(s);
                         break;
                     case "sell":
