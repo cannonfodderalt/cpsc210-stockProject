@@ -1,0 +1,13 @@
+{
+    "balance": 500,
+    "stocks": [
+        {
+            "symbol": "AAPL",
+            "quantity": 10
+        },
+        {
+            "symbol": "STBL",
+            "quantity": 5
+        }
+    ]
+}
