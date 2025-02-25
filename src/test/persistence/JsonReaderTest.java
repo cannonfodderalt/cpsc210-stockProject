@@ -11,17 +11,17 @@ import static org.junit.jupiter.api.Assertions.*;
 class JsonReaderTest {
 
     @Test
-    void testReaderNonExistentFile() {
+    public void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json", 
-        "./data/reader/noSuchFile.json");
+                "./data/reader/noSuchFile.json");
         try {
-            Portfolio p = reader.portfolioRead();
+            reader.portfolioRead();
             fail("IOException expected");
         } catch (IOException e) {
             // pass
         }
         try {
-            StockCatalog s = reader.stockCatalogRead();
+            reader.stockCatalogRead();
             fail("IOException expected");
         } catch (IOException e) {
             // pass
@@ -29,9 +29,9 @@ class JsonReaderTest {
     }
 
     @Test
-    void testReaderEmptyPortfolio() {
+    public void testReaderEmptyPortfolio() {
         JsonReader reader = new JsonReader("./data/reader/testEmptyPortfolio.json",
-        "./data/reader/testEmptyStockCatalog.json");
+                "./data/reader/testEmptyStockCatalog.json");
         try {
             Portfolio p = reader.portfolioRead();
             StockCatalog s = reader.stockCatalogRead();
@@ -44,9 +44,9 @@ class JsonReaderTest {
     }
 
     @Test
-    void testReaderGeneralPortfolio() {
+    public void testReaderGeneralPortfolio() {
         JsonReader reader = new JsonReader("./data/reader/testReaderGeneralPortfolio.json",
-        "./data/reader/testReaderGeneralStockCatalog.json");
+                "./data/reader/testReaderGeneralStockCatalog.json");
         try {
             Portfolio p = reader.portfolioRead();
             StockCatalog s = reader.stockCatalogRead();
