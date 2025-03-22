@@ -7,14 +7,20 @@
     },
     {
         "shares": 100,
-        "price": 10,
+        "price": 1.5421127956256258,
         "name": "BTWN",
         "volatility": 0.15
     },
     {
         "shares": 100,
-        "price": 10,
+        "price": 1.9272877810401674,
         "name": "VOLT",
         "volatility": 0.3
+    },
+    {
+        "shares": 50,
+        "price": 8.413243105797913E-4,
+        "name": "AAPL",
+        "volatility": 1
     }
 ]}

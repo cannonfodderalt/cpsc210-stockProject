@@ -35,7 +35,7 @@ public class StockGui {
         frame.add(new JScrollPane(table), BorderLayout.CENTER);
         frame.add(createPanel(), BorderLayout.SOUTH);
         frame.setVisible(true);
-        int result = JOptionPane.showConfirmDialog(null, "Would you like to load the last save?", "Confirmation", 
+        int result = JOptionPane.showConfirmDialog(null, "Would you like to load the last save?", "Confirmation",
                 JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         if (result == JOptionPane.YES_OPTION) {
             loadApp();
@@ -67,7 +67,7 @@ public class StockGui {
     // EFFECTS: sets up jFrame
     private void frameSetup() {
         frame = new JFrame("Stock Simulator");
-        frame.setExtendedState(JFrame.MAXIMIZED_BOTH); 
+        frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         frame.setUndecorated(true);
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         frame.setLayout(new BorderLayout());
@@ -81,15 +81,18 @@ public class StockGui {
         JButton buyButton = new JButton("Buy Stock");
         JButton sellButton = new JButton("Sell Stock");
         JButton portfolioButton = new JButton("View Portfolio");
+        JButton createButton = new JButton("Create Stock");
         JButton quitButton = new JButton("Quit");
         panel.add(buyButton);
         panel.add(sellButton);
         panel.add(portfolioButton);
+        panel.add(createButton);
         panel.add(quitButton);
 
         buyButton.addActionListener(e -> buyStock());
         sellButton.addActionListener(e -> sellStock());
         portfolioButton.addActionListener(e -> viewPortfolio());
+        createButton.addActionListener(e -> createStock());
         quitButton.addActionListener(e -> {
             saveApp();
             frame.dispose();
@@ -178,6 +181,8 @@ public class StockGui {
         String[] columns = { "Symbol", "Shares Remaining", "Current Price" };
         model = new DefaultTableModel(columns, 0);
         stockTable = new JTable(model);
+        stockTable.setRowHeight(30);
+        stockTable.setFont(new Font("Monospaced", Font.BOLD, 20));
         refreshStockTable();
         return stockTable;
     }
@@ -187,7 +192,8 @@ public class StockGui {
     private void refreshStockTable() {
         model.setRowCount(0);
         for (Stock s : stockList.getStockList()) {
-            model.addRow(new Object[] { s.getName(), (int) findRemainingShares(s), String.format("%.2f", s.getPrice())});
+            model.addRow(new Object[] { s.getName(), (int) findRemainingShares(s),
+                    "$" + String.format("%.2f", s.getPrice()) });
         }
     }
 
@@ -213,7 +219,7 @@ public class StockGui {
 
     // EFFECTS: saves the workroom to file
     private void saveApp() {
-        int result = JOptionPane.showConfirmDialog(null, "Do you want to save?", "Confirmation", 
+        int result = JOptionPane.showConfirmDialog(null, "Do you want to save?", "Confirmation",
                 JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         if (result == JOptionPane.NO_OPTION) {
             return;
@@ -225,6 +231,30 @@ public class StockGui {
             System.out.println("Data saved!");
         } catch (FileNotFoundException e) {
             System.out.println("Unable to write to file.");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Creates a new stock with user input specification
+    public void createStock() {
+        String name = JOptionPane.showInputDialog("Name of Stock:").toUpperCase();
+
+        String p = JOptionPane.showInputDialog("Price: (Positive number)");
+        double price = Double.parseDouble(p);
+
+        String s = JOptionPane.showInputDialog("Number of Shares (Positive Integer):");
+        int shares = Integer.parseInt(s);
+
+        String v = JOptionPane.showInputDialog("Volatility (Between 0 and 1.0):");
+        double volatility = Double.parseDouble(v);
+
+        if (!stockList.addStock(name, price, shares, volatility)) {
+            StringBuilder invalidText = new StringBuilder("Invalid Stock!\n");
+            invalidText.append("Possible reasons:\n");
+            invalidText.append("Name taken or empty, nonpositive price or shares, volatility out of range\n");
+        } else {
+            JOptionPane.showMessageDialog(null, "Stock added!");
+            refreshStockTable();
         }
     }
 }
