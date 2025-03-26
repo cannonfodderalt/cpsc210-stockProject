@@ -3,6 +3,8 @@ package ui;
 import javax.swing.*;
 import javax.swing.table.*;
 
+import java.util.Iterator;
+
 import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -95,6 +97,7 @@ public class StockGui {
         createButton.addActionListener(e -> createStock());
         quitButton.addActionListener(e -> {
             saveApp();
+            printLog();
             frame.dispose();
         });
 
@@ -255,6 +258,14 @@ public class StockGui {
         } else {
             JOptionPane.showMessageDialog(null, "Stock added!");
             refreshStockTable();
+        }
+    }
+
+    // EFFECTS: Prints event log to console
+    private void printLog() {
+        Iterator<model.Event> iter = EventLog.getInstance().iterator();
+        while (iter.hasNext()) {
+            System.out.println(iter.next());
         }
     }
 }
