@@ -31,6 +31,8 @@ public class StockCatalog {
             }
         }
         stockList.add(new Stock(name, price, shares, volatility));
+        EventLog.getInstance().logEvent(new Event("Stock added: Name - " + name
+                 + ", $" + price + ", Shares -  " + shares + ", Volatility - " + volatility + "."));
         return true;
     }
 

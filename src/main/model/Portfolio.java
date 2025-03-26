@@ -47,27 +47,18 @@ public class Portfolio {
     // EFFECTS: Add amount to num stocks owned in stockList
     //          If stock not in stockList, add stock with amount shares
     //          Change balance to account for bought shares
+    //          Logs bought stock
     public void buyStock(Stock s, int amount) {
-        if (!this.stockList.containsKey(s.getName())) {
-            if (s.getShares() < amount) {
-                System.out.println("Sorry! There are not enough shares for you to buy!");
-            } else if (s.getPrice() * amount > balance) {
-                System.out.println("You don't have enough balance to buy these stocks!");
-            } else {
-                this.stockList.put(s.getName(), amount);
-                decreaseBalance(s.getPrice() * amount);
-                System.out.println("Thank you for buying " + amount + " shares of " + s.getName() + ".");
-            }
+        int shares = this.stockList.containsKey(s.getName()) ? this.stockList.get(s.getName()) : 0;
+        if (s.getShares() < amount + shares) {
+            System.out.println("Sorry! There are not enough shares for you to buy!");
+        } else if (s.getPrice() * amount > balance) {
+            System.out.println("You don't have enough balance to buy these stocks!");
         } else {
-            if (s.getShares() < this.stockList.get(s.getName()) + amount) {
-                System.out.println("Sorry! There are not enough shares remaining for you to buy!");
-            } else if (s.getPrice() * amount > balance) {
-                System.out.println("You don't have enough balance to buy these stocks!");
-            } else {
-                this.stockList.put(s.getName(), this.stockList.get(s.getName()) + amount);
-                decreaseBalance(s.getPrice() * amount);
-                System.out.println("Thank you for buying " + amount + " shares of " + s.getName() + ".");
-            }
+            this.stockList.put(s.getName(), shares + amount);
+            decreaseBalance(s.getPrice() * amount);
+            System.out.println("Thank you for buying " + amount + " shares of " + s.getName() + ".");
+            EventLog.getInstance().logEvent(new Event("User bought " + amount + " shares of " + s.getName() + "."));
         }
     }
 
@@ -90,6 +81,7 @@ public class Portfolio {
             }
         }
         System.out.println(amount + " shares of " + s.getName() + " sold!");
+        EventLog.getInstance().logEvent(new Event(amount + " shares of " + s.getName() + " sold."));
     }
 
     // EFFECTS: returns portfolio as json
