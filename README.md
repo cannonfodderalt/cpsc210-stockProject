@@ -20,3 +20,12 @@ These stocks will fluctuate up and down randomly, some more than others, giving 
 - As a user, I want to be able to add a new stock to the buy menu
 - As a user, when I select the quit option, I want to be reminded to save my portfolio to file and have the option to do so
 - As a user, when I start the application, I want to be given the option to load my portfolio from file.
+
+## Phase 4: Task 2
+
+Wed Mar 26 00:20:50 PDT 2025
+User bought 40 shares of AAPL.
+Wed Mar 26 00:20:57 PDT 2025
+50 shares of AAPL sold.
+Wed Mar 26 00:21:10 PDT 2025
+Stock added: Name - BOB, $1000.0, Shares -  50, Volatility - 1.0.

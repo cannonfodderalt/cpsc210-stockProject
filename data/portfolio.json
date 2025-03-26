@@ -1,10 +1,6 @@
 {
-    "balance": 87.43,
+    "balance": 87.45,
     "stocks": [
-        {
-            "symbol": "AAPL",
-            "quantity": 10
-        },
         {
             "symbol": "BTWN",
             "quantity": 100
