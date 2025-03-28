@@ -23,9 +23,15 @@ These stocks will fluctuate up and down randomly, some more than others, giving 
 
 ## Phase 4: Task 2
 
+Sample of eventLog prints to console:
+
 Wed Mar 26 00:20:50 PDT 2025
 User bought 40 shares of AAPL.
 Wed Mar 26 00:20:57 PDT 2025
 50 shares of AAPL sold.
 Wed Mar 26 00:21:10 PDT 2025
 Stock added: Name - BOB, $1000.0, Shares -  50, Volatility - 1.0.
+
+## Phase 4: Task 3
+
+One refactoring change I could make is to the `Portfolio` class. Currently, the hashMap stockList uses `String` and `Integer` as its keys and values. I could instead refactor it to use `Stock` and `Integer`. If I did this, I would be able to access a stock's prices and shares much more easily. In addition, I would not lose any functionality because I would still have access to the stock's name. I could also link it to `StockCatalog`, which would ensure that all of the names of the stocks that exist remain constant throughout, in case of data discrepancies for whatever reason.
